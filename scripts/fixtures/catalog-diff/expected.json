@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "compared",
+  "currentSnapshot": "new-fixture",
+  "previousSnapshot": "old-fixture",
+  "packageChanges": [
+    { "library": "alpha", "from": "1.0.0", "to": "1.1.0" }
+  ],
+  "added": 3,
+  "removed": 2,
+  "changed": 6,
+  "objectChanges": {
+    "added": [
+      { "id": "added", "library": "alpha", "qualifiedName": "alpha.added", "kind": "class" },
+      { "id": "ambiguous-a", "library": "alpha", "qualifiedName": "alpha.option_a", "kind": "function" },
+      { "id": "ambiguous-b", "library": "alpha", "qualifiedName": "alpha.option_b", "kind": "function" }
+    ],
+    "removed": [
+      { "id": "ambiguous-old", "library": "alpha", "qualifiedName": "alpha.ambiguous_old", "kind": "function" },
+      { "id": "removed", "library": "alpha", "qualifiedName": "alpha.removed", "kind": "class" }
+    ],
+    "renamed": [
+      { "previousId": "alias-old", "currentId": "alias-new", "previousLibrary": "alpha", "currentLibrary": "alpha", "from": "alpha.before", "to": "alpha.after", "matchedBy": "alias-crossing" },
+      { "previousId": "stable-rename", "currentId": "stable-rename", "previousLibrary": "alpha", "currentLibrary": "alpha", "from": "alpha.old", "to": "alpha.new", "matchedBy": "stable-id" }
+    ],
+    "signatureChanged": [
+      { "previousId": "signature-old", "currentId": "signature-new", "library": "alpha", "qualifiedName": "alpha.compute" }
+    ],
+    "documentationChanged": [
+      { "previousId": "docs", "currentId": "docs", "library": "alpha", "qualifiedName": "alpha.describe" }
+    ],
+    "deprecated": [
+      { "previousId": "deprecate", "currentId": "deprecate", "library": "alpha", "qualifiedName": "alpha.deprecate" }
+    ],
+    "undeprecated": [
+      { "previousId": "undeprecate", "currentId": "undeprecate", "library": "alpha", "qualifiedName": "alpha.undeprecate" }
+    ]
+  }
+}

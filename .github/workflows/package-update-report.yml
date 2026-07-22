@@ -1,0 +1,92 @@
+name: Weekly package update report
+
+on:
+  schedule:
+    - cron: "17 13 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Confirm Apple silicon runner
+        run: test "$(uname -m)" = "arm64"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8
+        with:
+          enable-cache: true
+          python-version: 3.12.11
+
+      - name: Inspect pinned package updates without changing lockfiles
+        env:
+          NO_COLOR: "1"
+        shell: bash
+        run: |
+          bun outdated --frozen-lockfile --no-progress > bun-outdated.txt 2>&1 || true
+          uv tree --locked --outdated --depth 1 > python-outdated.txt 2>&1 || true
+          {
+            echo "## Weekly package update report"
+            echo
+            echo "Generated: $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo
+            echo "This report is informational. The workflow does not edit lockfiles, publish a catalog, or deploy the site."
+            echo
+            echo "### Bun packages"
+            echo
+            echo '```text'
+            cat bun-outdated.txt
+            echo '```'
+            echo
+            echo "### Python packages"
+            echo
+            echo '```text'
+            cat python-outdated.txt
+            echo '```'
+          } > package-update-report.md
+          cat package-update-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Confirm dependency files were not changed
+        run: git diff --exit-code -- package.json bun.lock pyproject.toml uv.lock
+
+      - name: Create or refresh the open report issue
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require("node:fs");
+            const title = "Weekly package update report";
+            const body = fs.readFileSync("package-update-report.md", "utf8");
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const current = issues.find((issue) => !issue.pull_request && issue.title === title);
+            if (current) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: current.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }

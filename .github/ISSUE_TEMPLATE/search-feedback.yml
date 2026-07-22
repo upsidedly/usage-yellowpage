@@ -1,0 +1,55 @@
+name: Search feedback
+description: Report a missing, incorrectly ranked, or misleading search result.
+title: "[Search feedback] "
+body:
+  - type: dropdown
+    id: problem
+    attributes:
+      label: Problem
+      options:
+        - A result is missing
+        - Results are in the wrong order
+        - A result contains incorrect information
+        - A filter behaves incorrectly
+        - Another search problem
+    validations:
+      required: true
+
+  - type: input
+    id: query
+    attributes:
+      label: Search query
+      description: Enter the exact text you searched for.
+      placeholder: load audio
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: Name the API or task you expected and where it should have appeared.
+      placeholder: librosa.load should appear in the first three results.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Describe what the search returned instead.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Search URL
+      description: Paste the shareable URL when available. It preserves the query and filters.
+      placeholder: https://example.com/?q=load+audio
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Include active filters, the library version you need, or other details that affect the result.

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "pythonVersion": "3.12.11",
+  "libraries": [
+    { "id": "alpha", "version": "1.0.0" },
+    { "id": "beta", "version": "2.0.0" }
+  ],
+  "records": [
+    { "id": "stable-rename", "library": "alpha", "qualifiedName": "alpha.old", "kind": "function", "aliases": ["alpha.legacy"], "parameterNames": ["value"], "summary": "Renamable utility.", "deprecated": false },
+    { "id": "alias-old", "library": "alpha", "qualifiedName": "alpha.before", "kind": "function", "aliases": ["alpha.after"], "parameterNames": ["value"], "summary": "Alias-crossing utility.", "deprecated": false },
+    { "id": "signature-old", "library": "alpha", "qualifiedName": "alpha.compute", "kind": "function", "aliases": [], "parameterNames": ["value"], "summary": "Compute a value.", "deprecated": false },
+    { "id": "docs", "library": "alpha", "qualifiedName": "alpha.describe", "kind": "function", "aliases": [], "parameterNames": ["value"], "summary": "Old summary.", "deprecated": false },
+    { "id": "deprecate", "library": "alpha", "qualifiedName": "alpha.deprecate", "kind": "function", "aliases": [], "parameterNames": [], "summary": "Deprecation example.", "deprecated": false },
+    { "id": "undeprecate", "library": "alpha", "qualifiedName": "alpha.undeprecate", "kind": "function", "aliases": [], "parameterNames": [], "summary": "Undeprecation example.", "deprecated": true },
+    { "id": "removed", "library": "alpha", "qualifiedName": "alpha.removed", "kind": "class", "aliases": [], "parameterNames": [], "summary": "Removed object.", "deprecated": false },
+    { "id": "unchanged", "library": "alpha", "qualifiedName": "alpha.stable", "kind": "class", "aliases": [], "parameterNames": [], "summary": "Stable object.", "deprecated": false },
+    { "id": "ambiguous-old", "library": "alpha", "qualifiedName": "alpha.ambiguous_old", "kind": "function", "aliases": ["alpha.option_a", "alpha.option_b"], "parameterNames": [], "summary": "Ambiguous old object.", "deprecated": false },
+    { "id": "beta-keep", "library": "beta", "qualifiedName": "beta.keep", "kind": "function", "aliases": [], "parameterNames": [], "summary": "Other package object.", "deprecated": false }
+  ],
+  "details": [
+    { "id": "stable-rename", "signatures": ["old(value)"], "parameterNames": ["value"], "summary": "Renamable utility.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "alias-old", "signatures": ["before(value)"], "parameterNames": ["value"], "summary": "Alias-crossing utility.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "signature-old", "signatures": ["compute(value)"], "parameterNames": ["value"], "summary": "Compute a value.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "docs", "signatures": ["describe(value)"], "parameterNames": ["value"], "summary": "Old summary.", "description": "Old documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "deprecate", "signatures": ["deprecate()"], "parameterNames": [], "summary": "Deprecation example.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "undeprecate", "signatures": ["undeprecate()"], "parameterNames": [], "summary": "Undeprecation example.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": true },
+    { "id": "removed", "signatures": ["removed()"], "parameterNames": [], "summary": "Removed object.", "description": "Removed documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "unchanged", "signatures": ["stable()"], "parameterNames": [], "summary": "Stable object.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "ambiguous-old", "signatures": ["ambiguous_old()"], "parameterNames": [], "summary": "Ambiguous old object.", "description": "Ambiguous documentation.", "sections": [], "unavailable": [], "deprecated": false },
+    { "id": "beta-keep", "signatures": ["keep()"], "parameterNames": [], "summary": "Other package object.", "description": "Same documentation.", "sections": [], "unavailable": [], "deprecated": false }
+  ]
+}

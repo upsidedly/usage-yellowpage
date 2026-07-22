@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "status": "not-run",
+  "description": "No real-user evaluation sessions have been completed or recorded.",
+  "recordSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "sessionId",
+      "experienceBand",
+      "taskOrder",
+      "observations",
+      "postSession",
+      "completedAt"
+    ],
+    "properties": {
+      "sessionId": {
+        "type": "string",
+        "pattern": "^session-[0-9]{3,}$",
+        "description": "A project-assigned anonymous identifier."
+      },
+      "experienceBand": {
+        "enum": [
+          "early-career",
+          "experienced",
+          "mixed-or-unspecified"
+        ]
+      },
+      "taskOrder": {
+        "enum": [
+          "yellowpage-first",
+          "baseline-first"
+        ]
+      },
+      "observations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "taskId",
+            "workflow",
+            "completion",
+            "elapsedMs",
+            "reformulations",
+            "externalPageChanges",
+            "featuresUsed",
+            "confidence",
+            "note"
+          ],
+          "properties": {
+            "taskId": {
+              "type": "string"
+            },
+            "workflow": {
+              "enum": [
+                "yellowpage",
+                "baseline"
+              ]
+            },
+            "completion": {
+              "enum": [
+                "correct",
+                "partially-correct",
+                "not-completed"
+              ]
+            },
+            "elapsedMs": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reformulations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "externalPageChanges": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "featuresUsed": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "filters",
+                  "result-type-filter",
+                  "context-filter",
+                  "keyboard-navigation",
+                  "copy",
+                  "upstream-link",
+                  "task-recipe",
+                  "saved-reference",
+                  "recent-reference"
+                ]
+              }
+            },
+            "confidence": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "note": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "postSession": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "knownNamePreference",
+          "taskDiscoveryPreference",
+          "dailyUseBlocker"
+        ],
+        "properties": {
+          "knownNamePreference": {
+            "enum": [
+              "yellowpage",
+              "baseline",
+              "no-preference"
+            ]
+          },
+          "taskDiscoveryPreference": {
+            "enum": [
+              "yellowpage",
+              "baseline",
+              "no-preference"
+            ]
+          },
+          "dailyUseBlocker": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "completedAt": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "sessions": []
+}

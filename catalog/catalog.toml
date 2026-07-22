@@ -1,0 +1,232 @@
+schema_version = 1
+python_version = "3.12.11"
+detail_shards = 64
+
+[[libraries]]
+id = "gdown"
+name = "gdown"
+version = "6.1.0"
+source = "runtime"
+roots = ["gdown"]
+docs_base_url = "https://github.com/wkentaro/gdown/tree/v6.1.0"
+
+[[libraries]]
+id = "librosa"
+name = "librosa"
+version = "0.11.0"
+source = "inventory"
+inventory_version = "0.11"
+roots = ["librosa"]
+inventory_url = "https://librosa.org/doc/0.11.0/objects.inv"
+docs_base_url = "https://librosa.org/doc/0.11.0/"
+
+[[libraries]]
+id = "matplotlib"
+name = "Matplotlib"
+version = "3.11.0"
+source = "inventory"
+roots = ["matplotlib"]
+inventory_url = "https://matplotlib.org/3.11.0/objects.inv"
+docs_base_url = "https://matplotlib.org/3.11.0/"
+
+[[libraries]]
+id = "numpy"
+name = "NumPy"
+version = "2.4.6"
+source = "inventory"
+inventory_version = "2.4"
+roots = ["numpy"]
+inventory_url = "https://numpy.org/doc/2.4/objects.inv"
+docs_base_url = "https://numpy.org/doc/2.4/"
+
+[[libraries]]
+id = "pandas"
+name = "pandas"
+version = "3.0.3"
+source = "runtime"
+roots = [
+  "pandas",
+  "pandas.api.extensions",
+  "pandas.api.indexers",
+  "pandas.api.interchange",
+  "pandas.api.types",
+  "pandas.api.typing",
+  "pandas.arrays",
+  "pandas.errors",
+  "pandas.io.formats.style",
+  "pandas.plotting",
+  "pandas.testing",
+  "pandas.tseries.api",
+  "pandas.tseries.holiday",
+  "pandas.tseries.offsets",
+]
+docs_base_url = "https://pandas.pydata.org/docs/"
+
+[[libraries]]
+id = "torch"
+name = "PyTorch"
+version = "2.13.0"
+source = "inventory"
+inventory_version = "2.13"
+roots = ["torch"]
+inventory_url = "https://docs.pytorch.org/docs/2.13/objects.inv"
+docs_base_url = "https://docs.pytorch.org/docs/2.13/"
+
+[[libraries]]
+id = "ipython"
+name = "IPython"
+version = "9.15.0"
+source = "inventory"
+roots = ["IPython"]
+inventory_url = "https://ipython.readthedocs.io/en/9.15.0/objects.inv"
+docs_base_url = "https://ipython.readthedocs.io/en/9.15.0/"
+
+[[libraries]]
+id = "sklearn"
+name = "scikit-learn"
+version = "1.9.0"
+source = "inventory"
+inventory_version = "1.9"
+roots = ["sklearn"]
+inventory_url = "https://scikit-learn.org/1.9/objects.inv"
+docs_base_url = "https://scikit-learn.org/1.9/"
+
+[[libraries]]
+id = "transformers"
+name = "Transformers"
+version = "5.13.1"
+source = "runtime"
+roots = ["transformers"]
+docs_base_url = "https://huggingface.co/docs/transformers/v5.13.1/en/index"
+
+[[libraries]]
+id = "huggingface_hub"
+name = "Hugging Face Hub"
+version = "1.23.0"
+source = "runtime"
+roots = ["huggingface_hub"]
+docs_base_url = "https://huggingface.co/docs/huggingface_hub/en/index"
+
+[[libraries]]
+id = "tokenizers"
+name = "Tokenizers"
+version = "0.22.2"
+source = "runtime"
+roots = [
+  "tokenizers",
+  "tokenizers.decoders",
+  "tokenizers.implementations",
+  "tokenizers.models",
+  "tokenizers.normalizers",
+  "tokenizers.pre_tokenizers",
+  "tokenizers.processors",
+  "tokenizers.trainers",
+]
+docs_base_url = "https://huggingface.co/docs/tokenizers/v0.22.2/en/index"
+
+[[libraries]]
+id = "safetensors"
+name = "Safetensors"
+version = "0.8.0"
+source = "runtime"
+roots = ["safetensors", "safetensors.numpy", "safetensors.torch"]
+docs_base_url = "https://huggingface.co/docs/safetensors/en/index"
+
+[[libraries]]
+id = "scipy"
+name = "SciPy"
+version = "1.18.0"
+source = "inventory"
+roots = [
+  "scipy.cluster",
+  "scipy.constants",
+  "scipy.datasets",
+  "scipy.differentiate",
+  "scipy.fft",
+  "scipy.fftpack",
+  "scipy.integrate",
+  "scipy.interpolate",
+  "scipy.io",
+  "scipy.linalg",
+  "scipy.ndimage",
+  "scipy.odr",
+  "scipy.optimize",
+  "scipy.signal",
+  "scipy.sparse",
+  "scipy.spatial",
+  "scipy.special",
+  "scipy.stats",
+]
+inventory_url = "https://docs.scipy.org/doc/scipy-1.18.0/objects.inv"
+docs_base_url = "https://docs.scipy.org/doc/scipy-1.18.0/reference/"
+
+[[libraries]]
+id = "pillow"
+name = "Pillow"
+version = "12.3.0"
+source = "runtime"
+roots = [
+  "PIL",
+  "PIL.Image",
+  "PIL.ImageChops",
+  "PIL.ImageDraw",
+  "PIL.ImageEnhance",
+  "PIL.ImageFilter",
+  "PIL.ImageFont",
+  "PIL.ImageOps",
+]
+docs_base_url = "https://pillow.readthedocs.io/en/stable/"
+
+[[libraries]]
+id = "requests"
+name = "Requests"
+version = "2.34.2"
+source = "runtime"
+roots = ["requests"]
+docs_base_url = "https://requests.readthedocs.io/en/latest/"
+
+[[libraries]]
+id = "tqdm"
+name = "tqdm"
+version = "4.68.4"
+source = "runtime"
+roots = ["tqdm", "tqdm.auto", "tqdm.contrib"]
+docs_base_url = "https://tqdm.github.io/"
+
+[[libraries]]
+id = "python"
+name = "Python standard library"
+version = "3.12.11"
+source = "inventory"
+inventory_version = "3.12"
+roots = [
+  "argparse",
+  "asyncio",
+  "collections",
+  "concurrent",
+  "contextlib",
+  "csv",
+  "dataclasses",
+  "datetime",
+  "functools",
+  "hashlib",
+  "heapq",
+  "itertools",
+  "json",
+  "logging",
+  "math",
+  "os",
+  "pathlib",
+  "random",
+  "re",
+  "shutil",
+  "statistics",
+  "subprocess",
+  "tempfile",
+  "time",
+  "typing",
+  "urllib",
+  "warnings",
+]
+inventory_url = "https://docs.python.org/3.12/objects.inv"
+docs_base_url = "https://docs.python.org/3.12/"

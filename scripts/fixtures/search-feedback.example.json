@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "description": "Schema example only. These records are not observed user feedback.",
+  "records": [
+    {
+      "query": "dataframe first rows",
+      "intent": "Find the pandas methods that return the first rows.",
+      "expectedRecords": [
+        "pandas.DataFrame.head",
+        "pandas.Series.head"
+      ],
+      "submittedAt": "2026-07-15T12:00:00.000Z",
+      "sourceUrl": "https://example.com/?q=dataframe+first+rows",
+      "context": "Example input for the importer; this is not observed user evidence."
+    },
+    {
+      "query": "load a wav file",
+      "intent": "Find a complete audio-loading recipe.",
+      "expectedRecords": [
+        "task:load-wav"
+      ],
+      "submittedAt": "2026-07-15T12:00:00.000Z",
+      "sourceUrl": "https://example.com/?q=load+a+wav+file",
+      "context": "Example task-record input for the importer; this is not observed user evidence."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Download verified catalog release
+        run: bun run catalog:fetch
+
+      - name: Install Playwright browsers
+        run: bunx playwright install --with-deps
+
+      - name: Run full acceptance suite
+        run: bun run check && bun run test:e2e
+
+      - name: Verify GitHub Pages subpath export
+        env:
+          NEXT_PUBLIC_BASE_PATH: /usage-yellowpage
+          NEXT_PUBLIC_SITE_URL: https://example.github.io/usage-yellowpage
+        run: bun run build
+
+  verify-task-recipes:
+    name: Verify task recipes (macOS ARM)
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Confirm Apple silicon runner
+        run: test "$(uname -m)" = "arm64"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Set up uv and Python 3.12.11
+        uses: astral-sh/setup-uv@v8
+        with:
+          enable-cache: true
+          python-version: 3.12.11
+
+      - name: Download verified catalog release
+        run: bun run catalog:fetch
+
+      - name: Install locked Python environment
+        run: uv sync --frozen --python 3.12.11
+
+      - name: Execute all task recipes with external network blocked
+        run: uv run --frozen python scripts/verify_tasks.py

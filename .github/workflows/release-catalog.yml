@@ -1,0 +1,77 @@
+name: Build catalog release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Confirm Apple silicon runner
+        run: test "$(uname -m)" = "arm64"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v8
+        with:
+          enable-cache: true
+          python-version: 3.12.11
+
+      - name: Install locked dependencies
+        run: |
+          bun install --frozen-lockfile
+          uv sync --frozen --python 3.12.11
+
+      - name: Build, benchmark, verify, and package catalog
+        run: |
+          bun run catalog:build
+          uv run --frozen python scripts/verify_tasks.py
+          bun scripts/benchmark_tasks.ts --check
+          bun run catalog:check
+          bun run catalog:package
+
+      - name: Read release coordinates
+        shell: bash
+        run: |
+          echo "CATALOG_TAG=$(node -p \"require('./catalog/release.json').tag\")" >> "$GITHUB_ENV"
+          echo "CATALOG_ASSET=$(node -p \"require('./catalog/release.json').asset\")" >> "$GITHUB_ENV"
+          echo "CATALOG_HASH=$(node -p \"require('./catalog/release.json').contentHash\")" >> "$GITHUB_ENV"
+
+      - name: Publish immutable catalog asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$CATALOG_TAG" \
+            "release/$CATALOG_ASSET" \
+            "release/$CATALOG_ASSET.sha256" \
+            --title "Catalog $CATALOG_HASH" \
+            --notes "Content-hashed API catalog and verified task recipes for AI Usage Yellowpage. Built from the locked extraction environment and accepted by the catalog, recipe-execution, API-ranking, and task-ranking gates."
+
+      - name: Open catalog pointer update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          branch="catalog/$CATALOG_HASH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add catalog/release.json THIRD_PARTY_NOTICES.md
+          git commit -m "update catalog to $CATALOG_HASH"
+          git push --set-upstream origin "$branch"
+          gh pr create \
+            --base main \
+            --head "$branch" \
+            --title "Update catalog to $CATALOG_HASH" \
+            --body "Updates the checked-in release pointer to the newly built, recipe-verified, benchmarked, and content-hashed catalog asset. Generated corpus files remain outside Git history."

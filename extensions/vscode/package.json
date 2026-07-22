@@ -1,0 +1,52 @@
+{
+  "name": "usage-yellowpage",
+  "displayName": "Usage Yellowpage",
+  "description": "Open Usage Yellowpage searches from Visual Studio Code.",
+  "version": "0.1.0",
+  "publisher": "usage-yellowpage",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:usageYellowpage.search",
+    "onCommand:usageYellowpage.searchSelection"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "usageYellowpage.search",
+        "title": "Usage Yellowpage: Search"
+      },
+      {
+        "command": "usageYellowpage.searchSelection",
+        "title": "Usage Yellowpage: Search Selected Text"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "usageYellowpage.searchSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@100"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Usage Yellowpage",
+      "properties": {
+        "usageYellowpage.baseUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The public or local Usage Yellowpage URL, including any deployment subpath. You will be prompted for it on first use.",
+          "scope": "window"
+        }
+      }
+    }
+  }
+}

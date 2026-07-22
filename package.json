@@ -1,0 +1,58 @@
+{
+  "name": "usage-yellowpage",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.2.18",
+  "engines": {
+    "bun": ">=1.2.18",
+    "node": ">=22.17.0 <23"
+  },
+  "scripts": {
+    "catalog:build": "uv run --frozen python scripts/build_catalog.py && uv run --frozen python scripts/verify_tasks.py && bun scripts/build_search_index.mjs && bun scripts/benchmark_search.ts && bun scripts/benchmark_tasks.ts",
+    "catalog:index": "bun scripts/build_search_index.mjs && bun scripts/benchmark_search.ts && bun scripts/benchmark_tasks.ts",
+    "catalog:diff:test": "bun scripts/diff_catalog.selftest.mjs",
+    "catalog:package": "bun scripts/package_catalog.mjs",
+    "catalog:fetch": "bun scripts/fetch_catalog.mjs",
+    "search:benchmark": "bun scripts/benchmark_search.ts --check",
+    "search:benchmark:update": "bun scripts/benchmark_search.ts",
+    "tasks:validate": "python3 scripts/verify_tasks.py --validate-only",
+    "tasks:check": "uv run --frozen python scripts/verify_tasks.py",
+    "tasks:benchmark": "bun scripts/benchmark_tasks.ts --check",
+    "feedback:validate": "bun scripts/import_feedback.mjs",
+    "extension:check": "bun extensions/vscode/verify.mjs",
+    "catalog:check": "python3 -m unittest discover -s catalog_tests -p 'test_*.py'",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "bun run lint && bun run typecheck && bun run test && bun run search:benchmark && bun run tasks:validate && bun run tasks:benchmark && bun run catalog:diff:test && bun run extension:check && bun run catalog:check && bun run build"
+  },
+  "dependencies": {
+    "@shikijs/langs": "4.3.1",
+    "@shikijs/themes": "4.3.1",
+    "minisearch": "7.2.0",
+    "next": "16.2.10",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "shiki": "4.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.61.1",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  }
+}

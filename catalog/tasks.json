@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "facets": {
+    "inputs": ["array", "audio", "dataset", "image", "iterable", "json-text", "labels", "model", "none", "path", "predictions", "python-object", "signal", "sparse-matrix", "table", "tensor", "text", "url"],
+    "outputs": ["array", "audio", "batch", "dataset", "display-object", "figure", "file", "image", "metrics", "model", "optimization-result", "path-list", "predictions", "progress", "python-object", "signal", "sparse-matrix", "spectrogram", "statistic", "table", "tensor", "text", "token-ids", "url"],
+    "devices": ["cpu", "cuda", "mps", "network"]
+  },
+  "tasks": [
+    {
+      "recordType": "task", "id": "task:parse-json-text", "slug": "parse-json-text", "title": "Parse JSON text", "summary": "Convert a JSON string to Python values.",
+      "queryTerms": ["read json string", "decode json", "json to dict"], "category": "data-io", "facets": {"inputs": ["json-text"], "outputs": ["python-object"], "devices": []},
+      "libraries": ["python"], "packageVersions": {"python": "3.12.11"}, "apiNames": ["json.loads"], "apiIds": ["6bc77cd172944f601ba9"],
+      "imports": ["import json"], "code": "text = '{\"name\": \"Ada\", \"active\": true}'\nresult = json.loads(text)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The input must contain valid JSON."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.python.org/3.12/library/json.html#json.loads"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result == {'name': 'Ada', 'active': True}"]}
+    },
+    {
+      "recordType": "task", "id": "task:write-read-json-file", "slug": "write-read-json-file", "title": "Write and read a JSON file", "summary": "Serialize Python values to a UTF-8 JSON file and read them back.",
+      "queryTerms": ["save json", "load json file", "write dict to file"], "category": "data-io", "facets": {"inputs": ["python-object", "path"], "outputs": ["python-object", "file"], "devices": []},
+      "libraries": ["python"], "packageVersions": {"python": "3.12.11"}, "apiNames": ["json.dumps", "json.loads", "pathlib.Path.write_text", "pathlib.Path.read_text"], "apiIds": ["37ba2acdf00f36bee3f2", "6bc77cd172944f601ba9", "8d33f5afb6fd63ea5030", "6cb40084abdf16b6ea44"],
+      "imports": ["import json", "from pathlib import Path"], "code": "path = Path('settings.json')\ndata = {'batch_size': 32, 'shuffle': True}\npath.write_text(json.dumps(data, indent=2), encoding='utf-8')\nresult = json.loads(path.read_text(encoding='utf-8'))", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Values must be JSON serializable."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.python.org/3.12/library/json.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result == {'batch_size': 32, 'shuffle': True}", "path.exists()"]}
+    },
+    {
+      "recordType": "task", "id": "task:find-files-recursively", "slug": "find-files-recursively", "title": "Find files recursively", "summary": "Return files below a directory that match a glob pattern.",
+      "queryTerms": ["recursive glob", "find files by extension", "list files in subfolders"], "category": "filesystem", "facets": {"inputs": ["path"], "outputs": ["path-list"], "devices": []},
+      "libraries": ["python"], "packageVersions": {"python": "3.12.11"}, "apiNames": ["pathlib.Path.rglob"], "apiIds": ["721907e3bf51c1e13fef"],
+      "imports": ["from pathlib import Path"], "code": "root = Path('samples')\nroot.mkdir(exist_ok=True)\n(root / 'a.wav').touch()\n(root / 'nested').mkdir(exist_ok=True)\n(root / 'nested' / 'b.wav').touch()\nresult = sorted(root.rglob('*.wav'))", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The glob is evaluated relative to the selected root."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.rglob"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["[path.name for path in result] == ['a.wav', 'b.wav']"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:create-numeric-array", "slug": "create-numeric-array", "title": "Create a numeric array", "summary": "Create a two-dimensional NumPy array with an explicit data type.",
+      "queryTerms": ["numpy array", "matrix from list", "set array dtype"], "category": "arrays", "facets": {"inputs": ["iterable"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["numpy"], "packageVersions": {"numpy": "2.4.6"}, "apiNames": ["numpy.array"], "apiIds": ["65f97fc0fdb90ac8d232"],
+      "imports": ["import numpy as np"], "code": "result = np.array([[1, 2], [3, 4]], dtype=np.float32)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["All nested rows must have compatible shapes."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://numpy.org/doc/2.4/reference/generated/numpy.array.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == (2, 2)", "result.dtype == np.float32"]}
+    },
+    {
+      "recordType": "task", "id": "task:concatenate-arrays", "slug": "concatenate-arrays", "title": "Concatenate arrays", "summary": "Join arrays along an existing axis.",
+      "queryTerms": ["join numpy arrays", "stack rows", "combine arrays"], "category": "arrays", "facets": {"inputs": ["array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["numpy"], "packageVersions": {"numpy": "2.4.6"}, "apiNames": ["numpy.concatenate"], "apiIds": ["3b566e257bf624a35840"],
+      "imports": ["import numpy as np"], "code": "first = np.array([[1, 2]])\nsecond = np.array([[3, 4]])\nresult = np.concatenate([first, second], axis=0)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Array dimensions must match except on the concatenation axis."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://numpy.org/doc/2.4/reference/generated/numpy.concatenate.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.tolist() == [[1, 2], [3, 4]]"]}
+    },
+    {
+      "recordType": "task", "id": "task:standardize-array", "slug": "standardize-array", "title": "Standardize an array", "summary": "Center each feature and scale it to unit standard deviation.",
+      "queryTerms": ["z score numpy", "normalize columns", "mean zero standard deviation one"], "category": "arrays", "facets": {"inputs": ["array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["numpy"], "packageVersions": {"numpy": "2.4.6"}, "apiNames": ["numpy.mean", "numpy.std"], "apiIds": ["43d866c2c1da65326730", "6a4e868bbecfbfb2ef10"],
+      "imports": ["import numpy as np"], "code": "values = np.array([[1.0, 10.0], [3.0, 14.0], [5.0, 18.0]])\nresult = (values - values.mean(axis=0)) / values.std(axis=0)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Columns with zero variance require separate handling."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://numpy.org/doc/2.4/reference/generated/numpy.std.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["np.allclose(result.mean(axis=0), 0)", "np.allclose(result.std(axis=0), 1)"]}
+    },
+    {
+      "recordType": "task", "id": "task:select-top-k-values", "slug": "select-top-k-values", "title": "Select the largest values", "summary": "Find the largest k array values without fully sorting the input.",
+      "queryTerms": ["numpy top k", "largest values", "argpartition example"], "category": "arrays", "facets": {"inputs": ["array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["numpy"], "packageVersions": {"numpy": "2.4.6"}, "apiNames": ["numpy.argpartition"], "apiIds": ["7bce274ccb6b74ee41e6"],
+      "imports": ["import numpy as np"], "code": "values = np.array([5, 1, 9, 3, 7])\nk = 3\nindices = np.argpartition(values, -k)[-k:]\nresult = values[indices]", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The returned values are not sorted."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://numpy.org/doc/2.4/reference/generated/numpy.argpartition.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["set(result.tolist()) == {5, 7, 9}"]}
+    },
+    {
+      "recordType": "task", "id": "task:save-load-npy", "slug": "save-load-npy", "title": "Save and load a NumPy array", "summary": "Store one array in NumPy's binary format and load it unchanged.",
+      "queryTerms": ["save numpy array", "load npy", "numpy binary file"], "category": "serialization", "facets": {"inputs": ["array", "path"], "outputs": ["array", "file"], "devices": ["cpu"]},
+      "libraries": ["numpy"], "packageVersions": {"numpy": "2.4.6"}, "apiNames": ["numpy.save", "numpy.load"], "apiIds": ["bb12b38b8120b269c7c7", "80c93bc8c5b677c9107f"],
+      "imports": ["import numpy as np"], "code": "values = np.array([1.5, 2.5, 3.5])\nnp.save('values.npy', values)\nresult = np.load('values.npy')", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Loading pickled object arrays is disabled unless explicitly enabled."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://numpy.org/doc/2.4/reference/generated/numpy.save.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["np.array_equal(result, values)"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:inspect-first-rows", "slug": "inspect-first-rows", "title": "Inspect the first DataFrame rows", "summary": "Return the first rows of a DataFrame for a quick data check.",
+      "queryTerms": ["pandas head", "first rows dataframe", "preview dataframe"], "category": "tabular-data", "facets": {"inputs": ["table"], "outputs": ["table"], "devices": ["cpu"]},
+      "libraries": ["pandas"], "packageVersions": {"pandas": "3.0.3"}, "apiNames": ["pandas.DataFrame.head"], "apiIds": ["334155a4d2e4832fdade"],
+      "imports": ["import pandas as pd"], "code": "frame = pd.DataFrame({'label': ['cat', 'dog', 'fox'], 'score': [0.91, 0.84, 0.77]})\nresult = frame.head(2)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["A negative row count excludes rows from the end."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result['label'].tolist() == ['cat', 'dog']", "result.shape == (2, 2)"]}
+    },
+    {
+      "recordType": "task", "id": "task:create-dataframe", "slug": "create-dataframe", "title": "Create a DataFrame", "summary": "Create a table from named Python sequences.",
+      "queryTerms": ["pandas dataframe from dict", "make table", "columns from lists"], "category": "tabular-data", "facets": {"inputs": ["python-object"], "outputs": ["table"], "devices": ["cpu"]},
+      "libraries": ["pandas"], "packageVersions": {"pandas": "3.0.3"}, "apiNames": ["pandas.DataFrame"], "apiIds": ["fa67e7b24bdfa7f97e1d"],
+      "imports": ["import pandas as pd"], "code": "result = pd.DataFrame({'label': ['cat', 'dog'], 'score': [0.91, 0.84]})", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Column sequences must have the same length."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == (2, 2)", "result.columns.tolist() == ['label', 'score']"]}
+    },
+    {
+      "recordType": "task", "id": "task:read-csv", "slug": "read-csv", "title": "Read CSV data", "summary": "Load comma-separated values into a DataFrame.",
+      "queryTerms": ["load csv pandas", "csv to dataframe", "parse comma separated file"], "category": "data-io", "facets": {"inputs": ["path"], "outputs": ["table"], "devices": ["cpu"]},
+      "libraries": ["pandas"], "packageVersions": {"pandas": "3.0.3"}, "apiNames": ["pandas.read_csv"], "apiIds": ["ba8f63e9059972152be0"],
+      "imports": ["import pandas as pd"], "code": "result = pd.read_csv('data.csv')", "resultVariable": "result",
+      "prerequisites": ["A data.csv file with a header row."], "constraints": ["Delimiter and encoding may need to be specified for non-default files."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": ["csv-file"], "checks": ["result.to_dict(orient='list') == {'x': [1, 3], 'y': [2, 4]}"]}
+    },
+    {
+      "recordType": "task", "id": "task:filter-dataframe-rows", "slug": "filter-dataframe-rows", "title": "Filter DataFrame rows", "summary": "Keep rows that satisfy a boolean condition and select named columns.",
+      "queryTerms": ["pandas filter rows", "dataframe where", "select rows and columns"], "category": "tabular-data", "facets": {"inputs": ["table"], "outputs": ["table"], "devices": ["cpu"]},
+      "libraries": ["pandas"], "packageVersions": {"pandas": "3.0.3"}, "apiNames": ["pandas.DataFrame.loc"], "apiIds": ["ebfea96ae97a0ef19e02"],
+      "imports": ["import pandas as pd"], "code": "frame = pd.DataFrame({'name': ['a', 'b', 'c'], 'score': [0.4, 0.9, 0.7]})\nresult = frame.loc[frame['score'] >= 0.7, ['name', 'score']]", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The boolean mask must align with the DataFrame index."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result['name'].tolist() == ['b', 'c']"]}
+    },
+    {
+      "recordType": "task", "id": "task:group-and-aggregate", "slug": "group-and-aggregate", "title": "Group and aggregate rows", "summary": "Compute one summary row for each group in a DataFrame.",
+      "queryTerms": ["pandas groupby aggregate", "mean by category", "summarize groups"], "category": "tabular-data", "facets": {"inputs": ["table"], "outputs": ["table"], "devices": ["cpu"]},
+      "libraries": ["pandas"], "packageVersions": {"pandas": "3.0.3"}, "apiNames": ["pandas.DataFrame.groupby"], "apiIds": ["c8d2119e69125dec51c2"],
+      "imports": ["import pandas as pd"], "code": "frame = pd.DataFrame({'group': ['a', 'a', 'b'], 'value': [1, 3, 2]})\nresult = frame.groupby('group', as_index=False).agg(mean_value=('value', 'mean'))", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Missing group keys are excluded unless configured otherwise."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.to_dict(orient='list') == {'group': ['a', 'b'], 'mean_value': [2.0, 2.0]}"]}
+    },
+    {
+      "recordType": "task", "id": "task:join-dataframes", "slug": "join-dataframes", "title": "Join two DataFrames", "summary": "Combine rows from two tables by a shared key.",
+      "queryTerms": ["pandas merge", "left join dataframes", "combine tables by id"], "category": "tabular-data", "facets": {"inputs": ["table"], "outputs": ["table"], "devices": ["cpu"]},
+      "libraries": ["pandas"], "packageVersions": {"pandas": "3.0.3"}, "apiNames": ["pandas.merge"], "apiIds": ["1460b7f56269f371b680"],
+      "imports": ["import pandas as pd"], "code": "items = pd.DataFrame({'id': [1, 2], 'score': [0.8, 0.9]})\nlabels = pd.DataFrame({'id': [2], 'label': ['dog']})\nresult = pd.merge(items, labels, on='id', how='left')", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Duplicate keys can increase the result row count."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pandas.pydata.org/docs/reference/api/pandas.merge.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == (2, 3)", "result.loc[1, 'label'] == 'dog'"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:create-tensor", "slug": "create-tensor", "title": "Create a tensor", "summary": "Create a floating-point tensor from Python values.",
+      "queryTerms": ["pytorch tensor from list", "make torch tensor", "tensor dtype"], "category": "tensor-operations", "facets": {"inputs": ["iterable"], "outputs": ["tensor"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.tensor"], "apiIds": ["50891b1d90294d82b495"],
+      "imports": ["import torch"], "code": "result = torch.tensor([[1, 2], [3, 4]], dtype=torch.float32)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Nested values must have compatible shapes."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/generated/torch.tensor.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["tuple(result.shape) == (2, 2)", "result.dtype == torch.float32"]}
+    },
+    {
+      "recordType": "task", "id": "task:batch-a-dataset", "slug": "batch-a-dataset", "title": "Batch a tensor dataset", "summary": "Iterate tensors in fixed-size mini-batches.",
+      "queryTerms": ["pytorch dataloader", "batch dataset", "TensorDataset example"], "category": "data-loading", "facets": {"inputs": ["dataset", "tensor"], "outputs": ["batch"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.utils.data.TensorDataset", "torch.utils.data.DataLoader"], "apiIds": ["87c466638c85987003d8", "8cfe614e06350eb4d997"],
+      "imports": ["import torch", "from torch.utils.data import DataLoader, TensorDataset"], "code": "features = torch.arange(8).reshape(4, 2)\nlabels = torch.arange(4)\ndataset = TensorDataset(features, labels)\nloader = DataLoader(dataset, batch_size=2, shuffle=False)\nresult = next(iter(loader))", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["All tensors in TensorDataset must have the same first dimension."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/data.html#torch.utils.data.DataLoader"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["tuple(result[0].shape) == (2, 2)", "result[1].tolist() == [0, 1]"]}
+    },
+    {
+      "recordType": "task", "id": "task:build-neural-network", "slug": "build-neural-network", "title": "Build a feed-forward network", "summary": "Compose linear and activation layers into a small neural network.",
+      "queryTerms": ["pytorch sequential model", "mlp example", "linear relu network"], "category": "model-building", "facets": {"inputs": ["tensor"], "outputs": ["model", "tensor"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.nn.Sequential", "torch.nn.Linear", "torch.nn.ReLU"], "apiIds": ["df7ae96ea6531422e0d4", "c500d0985446f83305ae", "4e02f1e11718d55c7e06"],
+      "imports": ["import torch"], "code": "model = torch.nn.Sequential(\n    torch.nn.Linear(2, 4),\n    torch.nn.ReLU(),\n    torch.nn.Linear(4, 2),\n)\ninputs = torch.tensor([[1.0, 2.0]])\nresult = model(inputs)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Adjacent layer dimensions must match."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/generated/torch.nn.Sequential.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["tuple(result.shape) == (1, 2)"]}
+    },
+    {
+      "recordType": "task", "id": "task:train-one-batch", "slug": "train-one-batch", "title": "Train one batch", "summary": "Compute a classification loss and update model parameters once.",
+      "queryTerms": ["pytorch training step", "backprop one batch", "optimizer step"], "category": "model-training", "facets": {"inputs": ["model", "tensor", "labels"], "outputs": ["model", "statistic"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.optim.SGD", "torch.nn.CrossEntropyLoss"], "apiIds": ["706944d29ae8a24581e4", "934ad4f525fb91dc4a31"],
+      "imports": ["import torch"], "code": "torch.manual_seed(0)\nmodel = torch.nn.Linear(2, 2)\noptimizer = torch.optim.SGD(model.parameters(), lr=0.1)\ninputs = torch.tensor([[1.0, 0.0], [0.0, 1.0]])\ntargets = torch.tensor([0, 1])\noptimizer.zero_grad()\nloss = torch.nn.CrossEntropyLoss()(model(inputs), targets)\nloss.backward()\noptimizer.step()\nresult = loss.item()", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Targets are integer class indices for CrossEntropyLoss."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/generated/torch.nn.CrossEntropyLoss.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result > 0"]}
+    },
+    {
+      "recordType": "task", "id": "task:run-inference", "slug": "run-inference", "title": "Run inference without gradients", "summary": "Evaluate a model while disabling autograd bookkeeping.",
+      "queryTerms": ["pytorch inference mode", "predict without gradients", "model eval"], "category": "inference", "facets": {"inputs": ["model", "tensor"], "outputs": ["predictions"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.autograd.grad_mode.inference_mode"], "apiIds": ["80b8792db84620238e44"],
+      "imports": ["import torch"], "code": "model = torch.nn.Linear(2, 2)\nmodel.eval()\ninputs = torch.tensor([[1.0, 2.0]])\nwith torch.inference_mode():\n    result = model(inputs)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["inference_mode disables gradient recording inside its context."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/generated/torch.autograd.grad_mode.inference_mode.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["tuple(result.shape) == (1, 2)", "not result.requires_grad"]}
+    },
+    {
+      "recordType": "task", "id": "task:save-load-model-weights", "slug": "save-load-model-weights", "title": "Save and load model weights", "summary": "Persist a model state dictionary and restore it into the same architecture.",
+      "queryTerms": ["save pytorch checkpoint", "load state dict", "model weights file"], "category": "serialization", "facets": {"inputs": ["model", "path"], "outputs": ["model", "file"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.save", "torch.load", "torch.nn.Module.load_state_dict"], "apiIds": ["50f699088a107eba91bc", "54c023cc3ad2d4089445", "458701977b67afdf2695"],
+      "imports": ["import torch"], "code": "model = torch.nn.Linear(2, 1)\ntorch.save(model.state_dict(), 'weights.pt')\nrestored = torch.nn.Linear(2, 1)\nrestored.load_state_dict(torch.load('weights.pt', weights_only=True))\nresult = restored", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The restored model architecture must match the saved state dictionary."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/generated/torch.save.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["all(torch.equal(left, right) for left, right in zip(model.parameters(), result.parameters()))"]}
+    },
+    {
+      "recordType": "task", "id": "task:pad-sequences", "slug": "pad-sequences", "title": "Pad variable-length sequences", "summary": "Pad tensors to the length of the longest sequence in a batch.",
+      "queryTerms": ["pytorch pad sequence", "batch variable length", "rnn padding"], "category": "tensor-operations", "facets": {"inputs": ["tensor"], "outputs": ["tensor"], "devices": ["cpu"]},
+      "libraries": ["torch"], "packageVersions": {"torch": "2.13.0"}, "apiNames": ["torch.nn.utils.rnn.pad_sequence"], "apiIds": ["dab0211bcc02f5065a50"],
+      "imports": ["import torch", "from torch.nn.utils.rnn import pad_sequence"], "code": "sequences = [torch.tensor([1, 2]), torch.tensor([3])]\nresult = pad_sequence(sequences, batch_first=True, padding_value=0)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Trailing dimensions and data types must match."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.pytorch.org/docs/2.13/generated/torch.nn.utils.rnn.pad_sequence.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.tolist() == [[1, 2], [3, 0]]"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:split-train-test", "slug": "split-train-test", "title": "Split training and test data", "summary": "Create reproducible training and test subsets while preserving class proportions.",
+      "queryTerms": ["sklearn train test split", "holdout set", "stratified split"], "category": "model-training", "facets": {"inputs": ["array", "labels"], "outputs": ["dataset"], "devices": ["cpu"]},
+      "libraries": ["sklearn", "numpy"], "packageVersions": {"sklearn": "1.9.0", "numpy": "2.4.6"}, "apiNames": ["sklearn.model_selection.train_test_split"], "apiIds": ["3e566e5da97b358085d0"],
+      "imports": ["import numpy as np", "from sklearn.model_selection import train_test_split"], "code": "features = np.arange(40).reshape(20, 2)\nlabels = np.array([0, 1] * 10)\nresult = train_test_split(features, labels, test_size=0.25, random_state=0, stratify=labels)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Each class needs enough samples for the requested stratified split."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://scikit-learn.org/1.9/modules/generated/sklearn.model_selection.train_test_split.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result[0].shape == (15, 2)", "result[1].shape == (5, 2)"]}
+    },
+    {
+      "recordType": "task", "id": "task:build-classification-pipeline", "slug": "build-classification-pipeline", "title": "Build a classification pipeline", "summary": "Scale numeric features and fit logistic regression as one estimator.",
+      "queryTerms": ["sklearn pipeline classifier", "standard scaler logistic regression", "fit classification model"], "category": "model-training", "facets": {"inputs": ["array", "labels"], "outputs": ["model", "predictions"], "devices": ["cpu"]},
+      "libraries": ["sklearn", "numpy"], "packageVersions": {"sklearn": "1.9.0", "numpy": "2.4.6"}, "apiNames": ["sklearn.pipeline.make_pipeline", "sklearn.preprocessing.StandardScaler", "sklearn.linear_model.LogisticRegression"], "apiIds": ["db577603d9b1fbb52874", "efac56a8ca2f107b8522", "4ed5fcce41bb7cd959d3"],
+      "imports": ["import numpy as np", "from sklearn.linear_model import LogisticRegression", "from sklearn.pipeline import make_pipeline", "from sklearn.preprocessing import StandardScaler"], "code": "features = np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])\nlabels = np.array([0, 0, 0, 1])\nmodel = make_pipeline(StandardScaler(), LogisticRegression(random_state=0))\nmodel.fit(features, labels)\nresult = model.predict(features)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Logistic regression needs at least two target classes."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://scikit-learn.org/1.9/modules/generated/sklearn.pipeline.make_pipeline.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == (4,)", "set(result.tolist()) <= {0, 1}"]}
+    },
+    {
+      "recordType": "task", "id": "task:evaluate-classifier", "slug": "evaluate-classifier", "title": "Evaluate classification predictions", "summary": "Calculate per-class precision, recall, F1 score, and overall accuracy.",
+      "queryTerms": ["sklearn classification report", "precision recall f1", "classifier metrics"], "category": "evaluation", "facets": {"inputs": ["labels", "predictions"], "outputs": ["metrics"], "devices": ["cpu"]},
+      "libraries": ["sklearn"], "packageVersions": {"sklearn": "1.9.0"}, "apiNames": ["sklearn.metrics.classification_report"], "apiIds": ["b204d7560a54a0864d3a"],
+      "imports": ["from sklearn.metrics import classification_report"], "code": "expected = [0, 1, 1, 0]\npredicted = [0, 1, 0, 0]\nresult = classification_report(expected, predicted, output_dict=True, zero_division=0)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Label order can be supplied explicitly when reports must be comparable."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://scikit-learn.org/1.9/modules/generated/sklearn.metrics.classification_report.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result['accuracy'] == 0.75", "'macro avg' in result"]}
+    },
+    {
+      "recordType": "task", "id": "task:reduce-dimensions-pca", "slug": "reduce-dimensions-pca", "title": "Reduce dimensions with PCA", "summary": "Project numeric features onto fewer principal components.",
+      "queryTerms": ["sklearn pca", "dimensionality reduction", "project features to 2d"], "category": "feature-processing", "facets": {"inputs": ["array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["sklearn", "numpy"], "packageVersions": {"sklearn": "1.9.0", "numpy": "2.4.6"}, "apiNames": ["sklearn.decomposition.PCA"], "apiIds": ["02b21d174cc1eaf0a84d"],
+      "imports": ["import numpy as np", "from sklearn.decomposition import PCA"], "code": "features = np.array([[0.0, 0.0], [1.0, 1.0], [2.0, 2.0], [3.0, 3.0]])\nresult = PCA(n_components=1).fit_transform(features)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["PCA centers data but does not scale features automatically."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://scikit-learn.org/1.9/modules/generated/sklearn.decomposition.PCA.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == (4, 1)"]}
+    },
+    {
+      "recordType": "task", "id": "task:nearest-neighbor-search", "slug": "nearest-neighbor-search", "title": "Find nearest neighbors", "summary": "Return the closest fitted rows to a query vector.",
+      "queryTerms": ["sklearn nearest neighbors", "vector similarity search", "find closest rows"], "category": "retrieval", "facets": {"inputs": ["array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["sklearn", "numpy"], "packageVersions": {"sklearn": "1.9.0", "numpy": "2.4.6"}, "apiNames": ["sklearn.neighbors.NearestNeighbors"], "apiIds": ["cbb569d771b8f1f1771c"],
+      "imports": ["import numpy as np", "from sklearn.neighbors import NearestNeighbors"], "code": "items = np.array([[0.0, 0.0], [1.0, 1.0], [3.0, 3.0]])\nindex = NearestNeighbors(n_neighbors=2).fit(items)\ndistances, indices = index.kneighbors([[0.1, 0.1]])\nresult = indices[0]", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Feature scales affect distance and should be normalized when necessary."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://scikit-learn.org/1.9/modules/generated/sklearn.neighbors.NearestNeighbors.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.tolist() == [0, 1]"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:minimize-function", "slug": "minimize-function", "title": "Minimize a numeric function", "summary": "Find parameters that minimize a scalar objective.",
+      "queryTerms": ["scipy optimize", "minimize loss function", "find function minimum"], "category": "optimization", "facets": {"inputs": ["array"], "outputs": ["optimization-result"], "devices": ["cpu"]},
+      "libraries": ["scipy"], "packageVersions": {"scipy": "1.18.0"}, "apiNames": ["scipy.optimize.minimize"], "apiIds": ["79d7b86d759cfe3938d9"],
+      "imports": ["from scipy.optimize import minimize"], "code": "def objective(values):\n    return (values[0] - 3.0) ** 2\n\nresult = minimize(objective, x0=[0.0])", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Solver success and convergence messages must be checked for production use."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.scipy.org/doc/scipy-1.18.0/reference/generated/scipy.optimize.minimize.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.success", "abs(result.x[0] - 3.0) < 1e-4"]}
+    },
+    {
+      "recordType": "task", "id": "task:smooth-signal", "slug": "smooth-signal", "title": "Smooth a numeric signal", "summary": "Apply a Savitzky-Golay filter while preserving local polynomial shape.",
+      "queryTerms": ["scipy smooth signal", "savgol filter", "reduce signal noise"], "category": "signal-processing", "facets": {"inputs": ["signal"], "outputs": ["signal"], "devices": ["cpu"]},
+      "libraries": ["scipy", "numpy"], "packageVersions": {"scipy": "1.18.0", "numpy": "2.4.6"}, "apiNames": ["scipy.signal.savgol_filter"], "apiIds": ["4dc27173f1d3583481ff"],
+      "imports": ["import numpy as np", "from scipy.signal import savgol_filter"], "code": "signal = np.array([0.0, 1.2, 3.8, 9.1, 15.9, 25.1, 36.0])\nresult = savgol_filter(signal, window_length=5, polyorder=2)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Window length must be odd and greater than the polynomial order."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.scipy.org/doc/scipy-1.18.0/reference/generated/scipy.signal.savgol_filter.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == signal.shape", "np.isfinite(result).all()"]}
+    },
+    {
+      "recordType": "task", "id": "task:compare-sample-means", "slug": "compare-sample-means", "title": "Compare two sample means", "summary": "Run Welch's t-test for two independent samples.",
+      "queryTerms": ["scipy t test", "compare groups statistically", "independent samples test"], "category": "statistics", "facets": {"inputs": ["array"], "outputs": ["statistic"], "devices": ["cpu"]},
+      "libraries": ["scipy"], "packageVersions": {"scipy": "1.18.0"}, "apiNames": ["scipy.stats.ttest_ind"], "apiIds": ["f00a8a4e26df260d6c2a"],
+      "imports": ["from scipy.stats import ttest_ind"], "code": "control = [1.0, 2.0, 3.0]\ntreatment = [4.0, 5.0, 6.0]\nresult = ttest_ind(control, treatment, equal_var=False)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The test assumes independent observations; interpret the p-value with the study design."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.scipy.org/doc/scipy-1.18.0/reference/generated/scipy.stats.ttest_ind.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.pvalue < 0.1"]}
+    },
+    {
+      "recordType": "task", "id": "task:multiply-sparse-matrix", "slug": "multiply-sparse-matrix", "title": "Multiply a sparse matrix", "summary": "Store mostly-zero values in CSR form and multiply by a dense vector.",
+      "queryTerms": ["scipy sparse matrix", "csr multiplication", "sparse linear algebra"], "category": "linear-algebra", "facets": {"inputs": ["sparse-matrix", "array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["scipy", "numpy"], "packageVersions": {"scipy": "1.18.0", "numpy": "2.4.6"}, "apiNames": ["scipy.sparse.csr_matrix"], "apiIds": ["09de67a6c3acbe5f91c1"],
+      "imports": ["import numpy as np", "from scipy.sparse import csr_matrix"], "code": "matrix = csr_matrix([[1, 0], [0, 2]])\nvector = np.array([3, 4])\nresult = matrix @ vector", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Dense conversion can remove the memory benefit of sparse storage."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://docs.scipy.org/doc/scipy-1.18.0/reference/generated/scipy.sparse.csr_matrix.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.tolist() == [3, 8]"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:save-line-chart", "slug": "save-line-chart", "title": "Save a line chart", "summary": "Plot paired values and write the figure to a PNG file.",
+      "queryTerms": ["matplotlib line plot", "save chart png", "plot x y"], "category": "visualization", "facets": {"inputs": ["array"], "outputs": ["figure", "file"], "devices": ["cpu"]},
+      "libraries": ["matplotlib"], "packageVersions": {"matplotlib": "3.11.0"}, "apiNames": ["matplotlib.pyplot.subplots", "matplotlib.axes.Axes.plot", "matplotlib.figure.Figure.savefig"], "apiIds": ["ed5b93367e9955dbcb25", "43f847af7c9045e9d693", "71497d8c95bc631a811b"],
+      "imports": ["import matplotlib.pyplot as plt"], "code": "figure, axis = plt.subplots()\naxis.plot([0, 1, 2], [0, 1, 4])\naxis.set(xlabel='step', ylabel='value')\nfigure.savefig('line.png', dpi=150, bbox_inches='tight')\nplt.close(figure)\nresult = 'line.png'", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Close figures after saving them in batch processes."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://matplotlib.org/3.11.0/api/_as_gen/matplotlib.pyplot.subplots.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["Path(result).is_file()", "Path(result).stat().st_size > 0"]}
+    },
+    {
+      "recordType": "task", "id": "task:save-scatter-chart", "slug": "save-scatter-chart", "title": "Save a scatter chart", "summary": "Plot two numeric variables and encode a third value with color.",
+      "queryTerms": ["matplotlib scatter plot", "colored points", "save scatter png"], "category": "visualization", "facets": {"inputs": ["array"], "outputs": ["figure", "file"], "devices": ["cpu"]},
+      "libraries": ["matplotlib"], "packageVersions": {"matplotlib": "3.11.0"}, "apiNames": ["matplotlib.pyplot.subplots", "matplotlib.axes.Axes.scatter", "matplotlib.figure.Figure.savefig"], "apiIds": ["ed5b93367e9955dbcb25", "3ce119dd128fd61a8fd3", "71497d8c95bc631a811b"],
+      "imports": ["import matplotlib.pyplot as plt"], "code": "figure, axis = plt.subplots()\npoints = axis.scatter([0, 1, 2], [2, 1, 3], c=[0.1, 0.5, 0.9])\nfigure.colorbar(points, ax=axis)\nfigure.savefig('scatter.png', dpi=150, bbox_inches='tight')\nplt.close(figure)\nresult = 'scatter.png'", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Color values must align with plotted points."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://matplotlib.org/3.11.0/api/_as_gen/matplotlib.axes.Axes.scatter.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["Path(result).is_file()", "Path(result).stat().st_size > 0"]}
+    },
+    {
+      "recordType": "task", "id": "task:save-subplots", "slug": "save-subplots", "title": "Save multiple plots in one figure", "summary": "Arrange a line chart and bar chart in adjacent axes.",
+      "queryTerms": ["matplotlib subplots", "multiple charts figure", "plot grid"], "category": "visualization", "facets": {"inputs": ["array"], "outputs": ["figure", "file"], "devices": ["cpu"]},
+      "libraries": ["matplotlib"], "packageVersions": {"matplotlib": "3.11.0"}, "apiNames": ["matplotlib.pyplot.subplots", "matplotlib.figure.Figure.savefig"], "apiIds": ["ed5b93367e9955dbcb25", "71497d8c95bc631a811b"],
+      "imports": ["import matplotlib.pyplot as plt"], "code": "figure, axes = plt.subplots(1, 2, figsize=(8, 3))\naxes[0].plot([1, 2, 3])\naxes[1].bar(['a', 'b'], [1, 2])\nfigure.tight_layout()\nfigure.savefig('subplots.png', dpi=150)\nplt.close(figure)\nresult = 'subplots.png'", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Figure size should account for the number of axes."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://matplotlib.org/3.11.0/api/_as_gen/matplotlib.pyplot.subplots.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["Path(result).is_file()", "Path(result).stat().st_size > 0"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:load-wav", "slug": "load-wav", "title": "Load a WAV file", "summary": "Read an audio file as a mono floating-point waveform at its native sample rate.",
+      "queryTerms": ["librosa load audio", "read wav", "audio file to numpy"], "category": "audio", "facets": {"inputs": ["audio", "path"], "outputs": ["audio", "array"], "devices": ["cpu"]},
+      "libraries": ["librosa"], "packageVersions": {"librosa": "0.11.0"}, "apiNames": ["librosa.load"], "apiIds": ["b68985e00d31de79fc53"],
+      "imports": ["import librosa"], "code": "waveform, sample_rate = librosa.load('audio.wav', sr=None, mono=True)\nresult = (waveform, sample_rate)", "resultVariable": "result",
+      "prerequisites": ["An audio.wav file."], "constraints": ["Use sr=None to preserve the file's sample rate."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://librosa.org/doc/0.11.0/generated/librosa.load.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": ["tone-wav"], "checks": ["result[1] == 16000", "result[0].ndim == 1", "len(result[0]) == 1600"]}
+    },
+    {
+      "recordType": "task", "id": "task:resample-audio", "slug": "resample-audio", "title": "Resample an audio waveform", "summary": "Convert a waveform from one sample rate to another.",
+      "queryTerms": ["librosa resample", "convert audio sample rate", "16khz to 8khz"], "category": "audio", "facets": {"inputs": ["audio", "array"], "outputs": ["audio", "array"], "devices": ["cpu"]},
+      "libraries": ["librosa", "numpy"], "packageVersions": {"librosa": "0.11.0", "numpy": "2.4.6"}, "apiNames": ["librosa.resample"], "apiIds": ["d03720101b9b33d85eac"],
+      "imports": ["import librosa", "import numpy as np"], "code": "source_rate = 16000\ntarget_rate = 8000\nwaveform = np.sin(2 * np.pi * 440 * np.arange(1600) / source_rate)\nresult = librosa.resample(waveform, orig_sr=source_rate, target_sr=target_rate)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The output length changes in proportion to the sample-rate ratio."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://librosa.org/doc/0.11.0/generated/librosa.resample.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["len(result) == 800"]}
+    },
+    {
+      "recordType": "task", "id": "task:compute-mel-spectrogram", "slug": "compute-mel-spectrogram", "title": "Compute a mel spectrogram", "summary": "Convert a waveform into mel-scaled spectral power frames.",
+      "queryTerms": ["librosa mel spectrogram", "audio features", "waveform to mel"], "category": "audio-features", "facets": {"inputs": ["audio", "array"], "outputs": ["spectrogram", "array"], "devices": ["cpu"]},
+      "libraries": ["librosa", "numpy"], "packageVersions": {"librosa": "0.11.0", "numpy": "2.4.6"}, "apiNames": ["librosa.feature.melspectrogram"], "apiIds": ["9ba60a06022a7212769b"],
+      "imports": ["import librosa", "import numpy as np"], "code": "sample_rate = 16000\nwaveform = np.sin(2 * np.pi * 440 * np.arange(1600) / sample_rate)\nresult = librosa.feature.melspectrogram(y=waveform, sr=sample_rate, n_fft=256, hop_length=128, n_mels=32)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Spectrogram scale and shape depend on FFT, hop, and mel-bin settings."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://librosa.org/doc/0.11.0/generated/librosa.feature.melspectrogram.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape[0] == 32", "np.isfinite(result).all()"]}
+    },
+    {
+      "recordType": "task", "id": "task:compute-mfcc", "slug": "compute-mfcc", "title": "Compute MFCC features", "summary": "Calculate mel-frequency cepstral coefficients from a waveform.",
+      "queryTerms": ["librosa mfcc", "speech audio features", "cepstral coefficients"], "category": "audio-features", "facets": {"inputs": ["audio", "array"], "outputs": ["array"], "devices": ["cpu"]},
+      "libraries": ["librosa", "numpy"], "packageVersions": {"librosa": "0.11.0", "numpy": "2.4.6"}, "apiNames": ["librosa.feature.mfcc"], "apiIds": ["51aa442f7a763813356b"],
+      "imports": ["import librosa", "import numpy as np"], "code": "sample_rate = 16000\nwaveform = np.sin(2 * np.pi * 440 * np.arange(1600) / sample_rate)\nresult = librosa.feature.mfcc(y=waveform, sr=sample_rate, n_mfcc=13, n_fft=256, hop_length=128, n_mels=32)", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["MFCC values depend on the mel-spectrogram parameters."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://librosa.org/doc/0.11.0/generated/librosa.feature.mfcc.html"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape[0] == 13", "np.isfinite(result).all()"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:open-resize-image", "slug": "open-resize-image", "title": "Open and resize an image", "summary": "Load an image file and resize it to exact pixel dimensions.",
+      "queryTerms": ["pillow resize image", "open image file", "change image size"], "category": "images", "facets": {"inputs": ["image", "path"], "outputs": ["image"], "devices": ["cpu"]},
+      "libraries": ["pillow"], "packageVersions": {"pillow": "12.3.0"}, "apiNames": ["PIL.Image.open", "PIL.Image.Image.resize"], "apiIds": ["b9b9d6bd468d2e7feeb5", "a80963271d220b7b7855"],
+      "imports": ["from PIL import Image"], "code": "with Image.open('input.png') as image:\n    result = image.resize((10, 5)).copy()", "resultVariable": "result",
+      "prerequisites": ["An input.png image."], "constraints": ["Exact resizing can change the aspect ratio."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.resize"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": ["rgb-image"], "checks": ["result.size == (10, 5)"]}
+    },
+    {
+      "recordType": "task", "id": "task:crop-image", "slug": "crop-image", "title": "Crop an image", "summary": "Extract a rectangular region using left, upper, right, and lower coordinates.",
+      "queryTerms": ["pillow crop", "extract image region", "image bounding box"], "category": "images", "facets": {"inputs": ["image"], "outputs": ["image"], "devices": ["cpu"]},
+      "libraries": ["pillow"], "packageVersions": {"pillow": "12.3.0"}, "apiNames": ["PIL.Image.open", "PIL.Image.Image.crop"], "apiIds": ["b9b9d6bd468d2e7feeb5", "7930701164bac6cd86c3"],
+      "imports": ["from PIL import Image"], "code": "with Image.open('input.png') as image:\n    result = image.crop((5, 0, 15, 10)).copy()", "resultVariable": "result",
+      "prerequisites": ["An input.png image."], "constraints": ["Coordinates are measured from the upper-left corner."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.crop"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": ["rgb-image"], "checks": ["result.size == (10, 10)"]}
+    },
+    {
+      "recordType": "task", "id": "task:convert-image-grayscale", "slug": "convert-image-grayscale", "title": "Convert an image to grayscale", "summary": "Convert an RGB image to one luminance channel and save it.",
+      "queryTerms": ["pillow grayscale", "rgb to black and white", "convert image mode"], "category": "images", "facets": {"inputs": ["image"], "outputs": ["image", "file"], "devices": ["cpu"]},
+      "libraries": ["pillow"], "packageVersions": {"pillow": "12.3.0"}, "apiNames": ["PIL.Image.open", "PIL.Image.Image.convert", "PIL.Image.Image.save"], "apiIds": ["b9b9d6bd468d2e7feeb5", "54a34d0dce622fe59424", "b9ba370ee27d85be3d78"],
+      "imports": ["from PIL import Image"], "code": "with Image.open('input.png') as image:\n    grayscale = image.convert('L')\n    grayscale.save('grayscale.png')\nresult = 'grayscale.png'", "resultVariable": "result",
+      "prerequisites": ["An input.png image."], "constraints": ["Mode L stores one 8-bit luminance channel."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.convert"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": ["rgb-image"], "checks": ["Image.open(result).mode == 'L'"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:train-wordlevel-tokenizer", "slug": "train-wordlevel-tokenizer", "title": "Train a word-level tokenizer", "summary": "Build a vocabulary from an iterator of training text.",
+      "queryTerms": ["train tokenizer", "word level vocabulary", "tokenizers from iterator"], "category": "text-tokenization", "facets": {"inputs": ["text", "iterable"], "outputs": ["model"], "devices": ["cpu"]},
+      "libraries": ["tokenizers"], "packageVersions": {"tokenizers": "0.22.2"}, "apiNames": ["tokenizers.Tokenizer", "tokenizers.models.WordLevel", "tokenizers.pre_tokenizers.Whitespace", "tokenizers.trainers.WordLevelTrainer", "tokenizers.Tokenizer.train_from_iterator"], "apiIds": ["25b12d9e3b51aed8b2cc", "de1e3c2a5eb021f0be23", "2d4f1d6fb1042d188470", "0fce23e7907a0ac2e10f", "8ef608540658c715ba1c"],
+      "imports": ["from tokenizers import Tokenizer", "from tokenizers.models import WordLevel", "from tokenizers.pre_tokenizers import Whitespace", "from tokenizers.trainers import WordLevelTrainer"], "code": "tokenizer = Tokenizer(WordLevel(unk_token='[UNK]'))\ntokenizer.pre_tokenizer = Whitespace()\ntrainer = WordLevelTrainer(special_tokens=['[UNK]'])\ntokenizer.train_from_iterator(['hello world', 'hello python'], trainer)\nresult = tokenizer", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Training data determines the available vocabulary."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/tokenizers/v0.22.2/en/api/tokenizer"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.encode('hello world').tokens == ['hello', 'world']"]}
+    },
+    {
+      "recordType": "task", "id": "task:encode-decode-text", "slug": "encode-decode-text", "title": "Encode and decode text", "summary": "Convert text to token IDs and reconstruct the tokenized text.",
+      "queryTerms": ["tokenizer encode", "text to token ids", "decode tokens"], "category": "text-tokenization", "facets": {"inputs": ["text"], "outputs": ["token-ids", "text"], "devices": ["cpu"]},
+      "libraries": ["tokenizers"], "packageVersions": {"tokenizers": "0.22.2"}, "apiNames": ["tokenizers.Tokenizer", "tokenizers.Tokenizer.encode", "tokenizers.Tokenizer.decode"], "apiIds": ["25b12d9e3b51aed8b2cc", "2417c0e2a085a91b6284", "dc08373d735d31e560fe"],
+      "imports": ["from tokenizers import Tokenizer", "from tokenizers.models import WordLevel", "from tokenizers.pre_tokenizers import Whitespace"], "code": "tokenizer = Tokenizer(WordLevel({'[UNK]': 0, 'hello': 1, 'python': 2}, unk_token='[UNK]'))\ntokenizer.pre_tokenizer = Whitespace()\nencoding = tokenizer.encode('hello python')\nresult = {'ids': encoding.ids, 'text': tokenizer.decode(encoding.ids)}", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Decoding reflects tokenizer normalization and special-token settings."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/tokenizers/v0.22.2/en/api/tokenizer"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result == {'ids': [1, 2], 'text': 'hello python'}"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:prepare-audio-for-ast", "slug": "prepare-audio-for-ast", "title": "Prepare audio for AST", "summary": "Convert a waveform to normalized Audio Spectrogram Transformer input features.",
+      "queryTerms": ["AST feature extractor", "audio transformer input", "waveform to input values"], "category": "model-inputs", "facets": {"inputs": ["audio", "array"], "outputs": ["tensor"], "devices": ["cpu"]},
+      "libraries": ["transformers", "numpy"], "packageVersions": {"transformers": "5.13.1", "numpy": "2.4.6"}, "apiNames": ["transformers.ASTFeatureExtractor"], "apiIds": ["f678fe32824ea2d5f6fc"],
+      "imports": ["import numpy as np", "from transformers import ASTFeatureExtractor"], "code": "sample_rate = 16000\nwaveform = np.sin(2 * np.pi * 440 * np.arange(1600) / sample_rate).astype(np.float32)\nextractor = ASTFeatureExtractor(sampling_rate=sample_rate, max_length=1600, num_mel_bins=32)\nresult = extractor(waveform, sampling_rate=sample_rate, return_tensors='np')['input_values']", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["The sampling_rate argument must match the waveform sample rate."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/transformers/v5.13.1/en/model_doc/audio-spectrogram-transformer"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.ndim == 3", "result.shape[0] == 1"]}
+    },
+    {
+      "recordType": "task", "id": "task:prepare-image-for-vit", "slug": "prepare-image-for-vit", "title": "Prepare an image for ViT", "summary": "Resize, normalize, and arrange an image as Vision Transformer pixel values.",
+      "queryTerms": ["ViT image processor", "image transformer input", "pixel values tensor"], "category": "model-inputs", "facets": {"inputs": ["image"], "outputs": ["tensor"], "devices": ["cpu"]},
+      "libraries": ["transformers", "pillow"], "packageVersions": {"transformers": "5.13.1", "pillow": "12.3.0"}, "apiNames": ["transformers.ViTImageProcessorPil"], "apiIds": ["947d0a21218b60ea41a8"],
+      "imports": ["from PIL import Image", "from transformers import ViTImageProcessorPil"], "code": "image = Image.new('RGB', (32, 24), 'red')\nprocessor = ViTImageProcessorPil(size={'height': 16, 'width': 16}, do_center_crop=False)\nresult = processor(images=image, return_tensors='np')['pixel_values']", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Processor settings must match those used to train the target model."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/transformers/v5.13.1/en/model_doc/vit"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result.shape == (1, 3, 16, 16)"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:save-load-numpy-safetensors", "slug": "save-load-numpy-safetensors", "title": "Save NumPy arrays with Safetensors", "summary": "Write named NumPy arrays to a Safetensors file and load them back.",
+      "queryTerms": ["safetensors numpy", "save array safely", "load safetensors file"], "category": "serialization", "facets": {"inputs": ["array", "path"], "outputs": ["array", "file"], "devices": ["cpu"]},
+      "libraries": ["safetensors", "numpy"], "packageVersions": {"safetensors": "0.8.0", "numpy": "2.4.6"}, "apiNames": ["safetensors.numpy.save_file", "safetensors.numpy.load_file"], "apiIds": ["81e25e81c6af99e5a61f", "667b4edb0896524a84b7"],
+      "imports": ["import numpy as np", "from safetensors.numpy import load_file, save_file"], "code": "values = np.array([[1.0, 2.0]], dtype=np.float32)\nsave_file({'values': values}, 'arrays.safetensors')\nresult = load_file('arrays.safetensors')['values']", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Tensor names in one file must be unique."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/safetensors/en/api/numpy"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["np.array_equal(result, values)"]}
+    },
+    {
+      "recordType": "task", "id": "task:save-load-torch-safetensors", "slug": "save-load-torch-safetensors", "title": "Save PyTorch tensors with Safetensors", "summary": "Write named PyTorch tensors to a Safetensors file and load them back.",
+      "queryTerms": ["safetensors torch", "save tensor weights", "load safe model tensors"], "category": "serialization", "facets": {"inputs": ["tensor", "path"], "outputs": ["tensor", "file"], "devices": ["cpu"]},
+      "libraries": ["safetensors", "torch"], "packageVersions": {"safetensors": "0.8.0", "torch": "2.13.0"}, "apiNames": ["safetensors.torch.save_file", "safetensors.torch.load_file"], "apiIds": ["95c5083b25730472403a", "1ba864a7ecf47a2bfbc7"],
+      "imports": ["import torch", "from safetensors.torch import load_file, save_file"], "code": "weights = torch.tensor([[1.0, 2.0]])\nsave_file({'weights': weights}, 'weights.safetensors')\nresult = load_file('weights.safetensors')['weights']", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Save contiguous, dense tensors on CPU or supported devices."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/safetensors/en/api/torch"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["torch.equal(result, weights)"]}
+    },
+
+    {
+      "recordType": "task", "id": "task:request-json-with-timeout", "slug": "request-json-with-timeout", "title": "Request JSON with a timeout", "summary": "Fetch a JSON response, reject HTTP errors, and decode its body.",
+      "queryTerms": ["requests get json", "http timeout", "call json api"], "category": "networking", "facets": {"inputs": ["url"], "outputs": ["python-object"], "devices": ["network"]},
+      "libraries": ["requests"], "packageVersions": {"requests": "2.34.2"}, "apiNames": ["requests.get", "requests.Response.raise_for_status", "requests.Response.json"], "apiIds": ["b918a40e1dda2a4b13e7", "ac7826202b293ebb325e", "9ee15dad8ab70337dd04"],
+      "imports": ["import os", "import requests"], "code": "url = os.environ.get('API_URL', 'https://api.example.com/data')\nresponse = requests.get(url, timeout=10)\nresponse.raise_for_status()\nresult = response.json()", "resultVariable": "result",
+      "prerequisites": ["A reachable HTTP endpoint returning JSON."], "constraints": ["Always set a finite timeout; authentication and retries are endpoint-specific."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content"]}, "verifiedAt": "2026-07-15", "verificationLevel": "loopback-executed",
+      "verification": {"fixtureIds": ["loopback-json"], "checks": ["result == {'ok': True}"]}
+    },
+    {
+      "recordType": "task", "id": "task:show-progress", "slug": "show-progress", "title": "Show iteration progress", "summary": "Wrap an iterable with a terminal progress indicator.",
+      "queryTerms": ["tqdm progress bar", "loop progress", "track iterable"], "category": "utilities", "facets": {"inputs": ["iterable"], "outputs": ["progress"], "devices": []},
+      "libraries": ["tqdm"], "packageVersions": {"tqdm": "4.68.4"}, "apiNames": ["tqdm.tqdm"], "apiIds": ["528c9376bf9619a24c36"],
+      "imports": ["from tqdm import tqdm"], "code": "result = [value * 2 for value in tqdm(range(3), desc='Processing', disable=True)]", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["Set disable=None to let tqdm decide whether output is interactive."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://tqdm.github.io/docs/tqdm/"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result == [0, 2, 4]"]}
+    },
+    {
+      "recordType": "task", "id": "task:create-audio-player", "slug": "create-audio-player", "title": "Create a notebook audio player", "summary": "Create an IPython display object for an in-memory waveform.",
+      "queryTerms": ["IPython display audio", "play waveform notebook", "jupyter audio player"], "category": "notebooks", "facets": {"inputs": ["audio", "array"], "outputs": ["display-object"], "devices": []},
+      "libraries": ["ipython", "numpy"], "packageVersions": {"ipython": "9.15.0", "numpy": "2.4.6"}, "apiNames": ["IPython.display.Audio"], "apiIds": ["71e83b5820f44d8f482a"],
+      "imports": ["import numpy as np", "from IPython.display import Audio"], "code": "sample_rate = 16000\nwaveform = np.sin(2 * np.pi * 440 * np.arange(1600) / sample_rate)\nresult = Audio(data=waveform, rate=sample_rate)", "resultVariable": "result",
+      "prerequisites": ["An IPython-compatible notebook frontend for playback controls."], "constraints": ["The sample rate must describe the supplied waveform."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://ipython.readthedocs.io/en/9.15.0/api/generated/IPython.display.html#IPython.display.Audio"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["'<audio' in result._repr_html_()"]}
+    },
+    {
+      "recordType": "task", "id": "task:build-hub-file-url", "slug": "build-hub-file-url", "title": "Build a Hugging Face Hub file URL", "summary": "Construct the URL for one repository file at a fixed revision.",
+      "queryTerms": ["huggingface file url", "hub resolve url", "model repository path"], "category": "networking", "facets": {"inputs": ["path"], "outputs": ["url"], "devices": []},
+      "libraries": ["huggingface_hub"], "packageVersions": {"huggingface_hub": "1.23.0"}, "apiNames": ["huggingface_hub.hf_hub_url"], "apiIds": ["1689c2231302ddfebd6f"],
+      "imports": ["from huggingface_hub import hf_hub_url"], "code": "result = hf_hub_url(repo_id='org/model', filename='config.json', revision='abc123')", "resultVariable": "result",
+      "prerequisites": [], "constraints": ["A mutable branch name can resolve to different content over time; use a commit revision for immutable references."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://huggingface.co/docs/huggingface_hub/en/package_reference/file_download#huggingface_hub.hf_hub_url"]}, "verifiedAt": "2026-07-15", "verificationLevel": "offline-executed",
+      "verification": {"fixtureIds": [], "checks": ["result == 'https://huggingface.co/org/model/resolve/abc123/config.json'"]}
+    },
+    {
+      "recordType": "task", "id": "task:download-public-file", "slug": "download-public-file", "title": "Download a public file", "summary": "Download a public Google Drive or HTTP file to a selected path.",
+      "queryTerms": ["gdown download", "download google drive file", "save public url"], "category": "networking", "facets": {"inputs": ["url", "path"], "outputs": ["file"], "devices": ["network"]},
+      "libraries": ["gdown"], "packageVersions": {"gdown": "6.1.0"}, "apiNames": ["gdown.download"], "apiIds": ["e7b89398b4da8e79dc8c"],
+      "imports": ["import os", "from pathlib import Path", "import gdown"], "code": "url = os.environ.get('DOWNLOAD_URL', 'https://drive.google.com/uc?id=FILE_ID')\noutput_path = Path('download.bin')\ndownloaded = gdown.download(url=url, output=str(output_path), quiet=True)\nresult = Path(downloaded)", "resultVariable": "result",
+      "prerequisites": ["A public file URL and network access."], "constraints": ["The offline check covers gdown's regular HTTP path; Google Drive confirmation and throttling require a live public file."], "alternatives": [],
+      "provenance": {"kind": "project-curated", "sourceUrls": ["https://github.com/wkentaro/gdown#python"]}, "verifiedAt": "2026-07-15", "verificationLevel": "loopback-executed",
+      "verification": {"fixtureIds": ["loopback-binary"], "checks": ["result.read_bytes() == b'hello'"]}
+    }
+  ]
+}
