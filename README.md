@@ -2,6 +2,8 @@
 
 AI Usage Yellowpage is a static reference for version-pinned Python APIs and common implementation tasks. Search an approximate API name such as `head` or a task such as `load audio`, then inspect source-linked signatures, parameters, returns, notes, and examples. Verified task records include copyable imports and runnable usage.
 
+**Live site:** [upsidedly.github.io/usage-yellowpage](https://upsidedly.github.io/usage-yellowpage/)
+
 Search runs in a Web Worker after the static assets load. The application has no account system, database, analytics SDK, or runtime search service.
 
 ## Included data
